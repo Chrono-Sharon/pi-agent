@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<rect width="1120" height="660" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#6c757d"/></marker></defs>
+<text x="30" y="34" font-size="19" font-weight="bold" fill="#212529">Pi 模块层级与直接依赖（使用方 → 被依赖方）</text>
+<line x1="330.0" y1="92.0" x2="200.0" y2="178.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="330.0" y1="92.0" x2="150.0" y2="308.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="330.0" y1="92.0" x2="420.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="330.0" y1="92.0" x2="590.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="330.0" y1="92.0" x2="750.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="800.0" y1="92.0" x2="680.0" y2="178.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="800.0" y1="92.0" x2="600.0" y2="308.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="200.0" y1="222.0" x2="150.0" y2="308.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="200.0" y1="222.0" x2="250.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="680.0" y1="222.0" x2="600.0" y2="308.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="680.0" y1="222.0" x2="150.0" y2="308.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="680.0" y1="222.0" x2="590.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="680.0" y1="222.0" x2="250.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="680.0" y1="222.0" x2="80.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="150.0" y1="352.0" x2="250.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="150.0" y1="352.0" x2="80.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="600.0" y1="352.0" x2="250.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="600.0" y1="352.0" x2="80.0" y2="448.0" stroke="#6c757d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="264.0" y="48.0" width="132" height="44" rx="9" fill="#d6eaf8" stroke="#346ea8" stroke-width="2"/>
+<text x="330" y="76" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">coding-agent</text>
+<rect x="734.0" y="48.0" width="132" height="44" rx="9" fill="#d6eaf8" stroke="#346ea8" stroke-width="2"/>
+<text x="800" y="76" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">env</text>
+<rect x="134.0" y="178.0" width="132" height="44" rx="9" fill="#d5f5e3" stroke="#217854" stroke-width="2"/>
+<text x="200" y="206" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">agent</text>
+<rect x="614.0" y="178.0" width="132" height="44" rx="9" fill="#d5f5e3" stroke="#217854" stroke-width="2"/>
+<text x="680" y="206" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">durable</text>
+<rect x="84.0" y="308.0" width="132" height="44" rx="9" fill="#fff3cd" stroke="#9a6700" stroke-width="2"/>
+<text x="150" y="336" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">ai</text>
+<rect x="534.0" y="308.0" width="132" height="44" rx="9" fill="#fff3cd" stroke="#9a6700" stroke-width="2"/>
+<text x="600" y="336" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">chord</text>
+<rect x="14.0" y="448.0" width="132" height="44" rx="9" fill="#e9ecef" stroke="#495057" stroke-width="2"/>
+<text x="80" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">telemetry</text>
+<rect x="184.0" y="448.0" width="132" height="44" rx="9" fill="#e9ecef" stroke="#495057" stroke-width="2"/>
+<text x="250" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">schema</text>
+<rect x="354.0" y="448.0" width="132" height="44" rx="9" fill="#e9ecef" stroke="#495057" stroke-width="2"/>
+<text x="420" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">tui</text>
+<rect x="524.0" y="448.0" width="132" height="44" rx="9" fill="#e9ecef" stroke="#495057" stroke-width="2"/>
+<text x="590" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">codemode</text>
+<rect x="684.0" y="448.0" width="132" height="44" rx="9" fill="#e9ecef" stroke="#495057" stroke-width="2"/>
+<text x="750" y="476" font-size="17" font-weight="bold" text-anchor="middle" fill="#212529">mcp</text>
+<text x="40" y="559" font-size="15" fill="#5a5a5a">分层依据：到叶子模块的最长依赖深度（叶子 = 0）</text>
+<rect x="40" y="575" width="26" height="18" rx="5" fill="#d6eaf8" stroke="#346ea8" stroke-width="2"/>
+<text x="74" y="589" font-size="15" fill="#212529">L3</text>
+<rect x="132" y="575" width="26" height="18" rx="5" fill="#d5f5e3" stroke="#217854" stroke-width="2"/>
+<text x="166" y="589" font-size="15" fill="#212529">L2</text>
+<rect x="224" y="575" width="26" height="18" rx="5" fill="#fff3cd" stroke="#9a6700" stroke-width="2"/>
+<text x="258" y="589" font-size="15" fill="#212529">L1</text>
+<rect x="316" y="575" width="26" height="18" rx="5" fill="#e9ecef" stroke="#495057" stroke-width="2"/>
+<text x="350" y="589" font-size="15" fill="#212529">L0</text>
+<text x="420" y="589" font-size="15" fill="#787878">evals 为 devDependency，仅在测试期依赖 ai 与 coding-agent，未绘入</text>
+</svg>

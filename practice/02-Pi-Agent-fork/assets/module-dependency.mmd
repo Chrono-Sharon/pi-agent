@@ -1,0 +1,50 @@
+%% Pi 模块层级与直接依赖（使用方 → 被依赖方）
+%% 依据：各 packages/*/package.json 的 dependencies 字段
+%% evals 对 ai、coding-agent 的引用是 devDependency，不参与构建链，故未绘入
+flowchart TB
+    subgraph L3["L3 顶层应用"]
+        CA["coding-agent"]
+        ENV["env"]
+    end
+
+    subgraph L2["L2"]
+        AG["agent"]
+        DU["durable"]
+    end
+
+    subgraph L1["L1"]
+        AI["ai"]
+        CH["chord"]
+    end
+
+    subgraph L0["L0 无内部依赖"]
+        TE["telemetry"]
+        SC["schema"]
+        TUI["tui"]
+        CM["codemode"]
+        MCP["mcp"]
+    end
+
+    CA --> AG
+    CA --> AI
+    CA --> TUI
+    CA --> CM
+    CA --> MCP
+
+    ENV --> DU
+    ENV --> CH
+
+    AG --> AI
+    AG --> SC
+
+    DU --> CH
+    DU --> AI
+    DU --> CM
+    DU --> SC
+    DU --> TE
+
+    AI --> SC
+    AI --> TE
+
+    CH --> SC
+    CH --> TE
