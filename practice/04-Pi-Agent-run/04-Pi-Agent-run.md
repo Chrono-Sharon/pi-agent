@@ -1,7 +1,5 @@
 # 实践课4：Pi Agent 的模型调用与运行流程
 
-在实践课 3 已构建的仓库 `D:\pi\pi-hunnu-2026` 上，给 `agent-loop.ts` 加两行日志并重新编译，再对比「直接问答」和「读取文件」两种会话，观察 Pi 什么时候请求模型、工具结果怎样进入下一轮上下文。
-
 ## 一、源码修改
 
 两行日志都加在 `packages/agent/src/agent-loop.ts`，按语句定位（小组版本行号与教师演示版略有偏移）。
@@ -20,21 +18,6 @@
 *图2 第 285 行新增日志，位于 `for` 循环内、`push(result)` 之后。*
 
 ## 二、重新编译与启动
-
-```powershell
-npm run build:offline
-$LASTEXITCODE
-```
-
-`build:offline` 与 `npm run build` 编译同样的 11 个包，只是复用仓库里已有的模型目录数据、不联网（实践课 3 已说明 `npm run build` 会卡在 NVIDIA 模型列表拉取）。本次构建成功，退出码 `0`，`Built packages\coding-agent\dist\bundle (84 files, 9.4 MiB)`。
-
-随后启动编译产物：
-
-```powershell
-node .\packages\coding-agent\dist\cli.js
-```
-
-界面显示版本 `v1.5.2`，当前目录 `D:\pi\pi-hunnu-2026 (main)`，模型 `deepseek-v4-pro`。
 
 ![构建](image/s3-build.png)
 
@@ -71,8 +54,6 @@ node .\packages\coding-agent\dist\cli.js
 [P4] Agent 即将请求模型
 ```
 
-两次会话都先遇到一次 `api.deepseek.com:443` 连接超时，客户端自动重试后正常返回。重试发生在同一次模型调用内部，不会再打印一条“即将请求模型”，所以日志条数不受影响。
-
 ![会话 A](image/s6-session-a.png)
 
 *图6 会话 A：指令、超时提示、最终回复，底部为 1 条“即将请求模型”。*
@@ -92,11 +73,3 @@ node .\packages\coding-agent\dist\cli.js
 ![运行流程图](assets/runtime-flow.png)
 
 *图8 coding-agent → agent → ai → 远程模型服务，以及工具 read 的介入位置；①② 为本次新增的两处日志。*
-
-一轮完整链路：`coding-agent` 收到指令后把消息和工具列表交给 `agent`，`agent` 的 `streamAssistantResponse` 打印 ①，再调制 `ai` 的 `streamFunction` 发出 HTTPS 请求；模型返回 `tool_calls` 后，`agent` 调 `read` 工具读取文件，把结果 `push` 进上下文并打印 ②，然后进入下一轮，再次打印 ① 请求模型。
-
-## 五、小结
-
-1. ① 标记“Agent 到了要请求模型的位置”，② 标记“一条工具结果已写进上下文”，两者成对出现即表示发生了一次工具调用往返。
-2. 直接问答 1 轮、无工具；读取文件 2 轮、1 次工具调用。
-3. 文件由工具读取，模型只负责提出调用请求并在下一轮消费工具结果。
